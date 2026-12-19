@@ -6,6 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: mkdir proj && base64 -d android_project.b64 | tar xz -C proj
+      - run: printf 'android.useAndroidX=true\norg.gradle.jvmargs=-Xmx3g\n' > proj/gradle.properties
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v3
